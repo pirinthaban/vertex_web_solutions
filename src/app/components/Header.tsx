@@ -13,8 +13,18 @@ export function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -53,11 +63,13 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <motion.div
+          <motion.button
+            type="button"
+            aria-label="Vertex Web Solutions home"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex items-center space-x-3 cursor-pointer"
+            className="flex items-center space-x-3 text-left"
             onClick={() => scrollToSection('home')}
             whileHover={{ scale: 1.05 }}
           >
@@ -68,13 +80,13 @@ export function Header() {
             >
               <span className="text-white text-xl font-bold">V</span>
             </motion.div>
-            <span className={`text-xl font-bold transition-colors ${isScrolled ? 'text-gray-900' : 'text-white'}`}>
+            <span className={`text-base font-bold transition-colors sm:text-xl ${isScrolled ? 'text-gray-900' : 'text-white'}`}>
               Vertex Web Solutions
             </span>
-          </motion.div>
+          </motion.button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
+          <nav aria-label="Main navigation" className="hidden xl:flex items-center space-x-1">
             {navItems.map((item, index) => (
               <motion.button
                 key={item.id}
@@ -108,8 +120,12 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <motion.button
+            type="button"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
             whileTap={{ scale: 0.9 }}
-            className={`md:hidden p-2 rounded-lg ${
+            className={`xl:hidden p-2 rounded-lg ${
               isScrolled 
                 ? 'text-gray-900 hover:bg-gray-100' 
                 : 'text-white hover:bg-white/10'
@@ -151,7 +167,8 @@ export function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-white/95 backdrop-blur-xl shadow-2xl border-t border-gray-100"
+            id="mobile-navigation"
+            className="xl:hidden bg-white/95 backdrop-blur-xl shadow-2xl border-t border-gray-100"
           >
             <div className="px-4 py-6 space-y-2">
               {navItems.map((item, index) => (
