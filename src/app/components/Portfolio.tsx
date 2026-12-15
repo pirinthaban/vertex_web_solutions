@@ -112,6 +112,21 @@ export function Portfolio() {
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.length === 0 && (
+            <div className="md:col-span-2 lg:col-span-3 rounded-3xl border border-slate-200 bg-slate-50 px-6 py-12 text-center sm:px-10">
+              <p className="text-sm font-semibold uppercase tracking-widest text-blue-600">Our work</p>
+              <h3 className="mt-3 text-2xl font-bold text-gray-900">Let’s build your next project</h3>
+              <p className="mx-auto mt-3 max-w-xl text-gray-600">
+                We’re preparing our case studies. Get in touch to talk through your goals and the right solution.
+              </p>
+              <a
+                href="#contact"
+                className="mt-6 inline-flex rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              >
+                Discuss your project
+              </a>
+            </div>
+          )}
           {projects.map((project, index) => (
             <motion.div
               key={index}

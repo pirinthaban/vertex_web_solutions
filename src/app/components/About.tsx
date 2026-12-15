@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'motion/react';
-import { Award, Users, TrendingUp, Target, Sparkles } from 'lucide-react';
+import { Award, Cloud, Code2, Palette, Smartphone, Users, TrendingUp, Target, Sparkles } from 'lucide-react';
 import { useRef } from 'react';
 
 export function About() {
@@ -95,10 +95,9 @@ export function About() {
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              With over 1+ years of experience in web development, we've helped hundreds of businesses 
-              establish their digital presence and achieve their online goals. Our team of expert developers, 
-              designers, and strategists work together to create solutions that are not just functional, 
-              but exceptional.
+              We partner with businesses to create thoughtful, high-performing digital experiences. From the
+              first conversation through launch, we work to understand your goals and shape a solution around
+              your needs.
             </motion.p>
             <motion.p 
               className="text-lg text-gray-600 mb-10 leading-relaxed"
@@ -149,7 +148,7 @@ export function About() {
             </div>
           </motion.div>
 
-          {/* Right Column - Image & Stats */}
+          {/* Right Column - Digital solutions illustration */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -161,57 +160,33 @@ export function About() {
               <motion.div
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.3 }}
-                className="relative rounded-3xl overflow-hidden shadow-2xl"
+                className="relative flex h-[500px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 p-8 text-white shadow-2xl sm:p-10"
               >
-                <img
-                  src="https://images.unsplash.com/photo-1769740333462-9a63bfa914bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjB0ZWFtJTIwbWVldGluZ3xlbnwxfHx8fDE3NzI4MDUxODN8MA&ixlib=rb-4.1.0&q=80&w=1080"
-                  alt="Our Team"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-[500px] object-cover"
-                />
-                
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-900/40 to-transparent" />
+                <div aria-hidden="true" className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl" />
+                <div className="relative">
+                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">Vertex Web Solutions</p>
+                  <h3 className="mt-4 max-w-md text-3xl font-bold leading-tight sm:text-4xl">
+                    Digital experiences, built with purpose.
+                  </h3>
+                  <p className="mt-4 max-w-sm text-slate-300">
+                    From the first idea to a dependable launch, bring your next project into focus.
+                  </p>
+                </div>
+                <div className="relative grid grid-cols-2 gap-3">
+                  {[
+                    { icon: Code2, label: 'Web' },
+                    { icon: Smartphone, label: 'Mobile' },
+                    { icon: Palette, label: 'Design' },
+                    { icon: Cloud, label: 'Cloud' },
+                  ].map(({ icon: Icon, label }) => (
+                    <div key={label} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+                      <Icon aria-hidden="true" className="shrink-0 text-cyan-300" size={22} />
+                      <span className="font-medium">{label}</span>
+                    </div>
+                  ))}
+                </div>
               </motion.div>
               
-              {/* Floating Stats Cards */}
-              {/* <motion.div 
-                className="absolute -bottom-8 -left-8 bg-white rounded-2xl p-6 shadow-2xl border border-gray-100"
-                initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: 0.5, type: "spring", stiffness: 100 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.05, y: -5 }}
-              >
-                <motion.div 
-                  className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-2"
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  Comming soon
-                </motion.div>
-                <div className="text-sm text-gray-600 font-medium">Projects Delivered</div>
-              </motion.div>
-              
-              <motion.div 
-                className="absolute -top-8 -right-8 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl p-6 shadow-2xl text-white"
-                initial={{ opacity: 0, scale: 0.8, y: -20 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: 0.6, type: "spring", stiffness: 100 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.05, y: -5, rotate: 5 }}
-              >
-                <motion.div 
-                  className="text-5xl font-bold mb-2"
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-                >
-                  1+
-                </motion.div>
-                <div className="text-sm font-medium">Years Experience</div>
-              </motion.div> */}
-
               {/* Decorative Elements */}
               <motion.div
                 animate={{
@@ -225,47 +200,6 @@ export function About() {
           </motion.div>
         </div>
 
-        {/* Team Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8"
-        >
-          {[
-            { number: '5+', label: 'Team Members', gradient: 'from-blue-600 to-cyan-600' },
-            // { number: '30+', label: 'Countries Served', gradient: 'from-purple-600 to-pink-600' },
-            { number: '99%', label: 'On-Time Delivery', gradient: 'from-orange-600 to-red-600' },
-            { number: '24/7', label: 'Support Available', gradient: 'from-green-600 to-emerald-600' },
-          ].map((stat, index) => (
-            <motion.div 
-              key={index} 
-              className="relative text-center bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border border-gray-100 group overflow-hidden"
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.5 + index * 0.1, type: "spring", stiffness: 100 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -5 }}
-            >
-              {/* Background Gradient on Hover */}
-              <motion.div
-                className={`absolute inset-0 bg-gradient-to-br ${stat.gradient} opacity-0 group-hover:opacity-5 transition-opacity`}
-              />
-              
-              <div className="relative">
-                <motion.div 
-                  className={`text-4xl lg:text-5xl font-bold bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent mb-3`}
-                  animate={{ scale: [1, 1.05, 1] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: index * 0.2 }}
-                >
-                  {stat.number}
-                </motion.div>
-                <div className="text-gray-600 font-medium">{stat.label}</div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );

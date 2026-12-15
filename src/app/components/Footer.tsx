@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
-import { Facebook, Twitter, Linkedin, Instagram, Github, ArrowUp } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Linkedin, Github, ArrowUp } from 'lucide-react';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -12,9 +11,7 @@ export function Footer() {
   const footerLinks = {
     company: [
       { label: 'About Us', href: '/#about' },
-      { label: 'Careers', href: '#' },
-      { label: 'Blog', href: '#' },
-      { label: 'Press', href: '#' },
+      { label: 'Contact', href: '/#contact' },
     ],
     services: [
       { label: 'Web Development', href: '/#services' },
@@ -26,16 +23,12 @@ export function Footer() {
       { label: 'Help Center', href: '/help-center' },
       { label: 'Privacy Policy', href: '/privacy-policy' },
       { label: 'Terms of Service', href: '/terms-of-service' },
-      { label: 'Contact', href: '/#contact' },
     ],
   };
 
   const socialLinks = [
-    { icon: Facebook, href: '#', label: 'Facebook', gradient: 'from-blue-600 to-blue-700' },
-    { icon: Twitter, href: '#', label: 'Twitter', gradient: 'from-sky-500 to-blue-600' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn', gradient: 'from-blue-700 to-blue-800' },
-    { icon: Instagram, href: '#', label: 'Instagram', gradient: 'from-purple-600 to-pink-600' },
-    { icon: Github, href: '#', label: 'GitHub', gradient: 'from-gray-700 to-gray-900' },
+    { icon: Linkedin, href: 'https://linkedin.com/company/vertex-web-solutions', label: 'LinkedIn', gradient: 'from-blue-700 to-blue-800' },
+    { icon: Github, href: 'https://github.com/vws-systems', label: 'GitHub', gradient: 'from-gray-700 to-gray-900' },
   ];
 
   return (
@@ -95,6 +88,8 @@ export function Footer() {
                     key={index}
                     href={social.href}
                     aria-label={social.label}
+                    target="_blank"
+                    rel="noreferrer"
                     initial={{ opacity: 0, scale: 0 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     transition={{ delay: index * 0.1, type: "spring", stiffness: 200 }}
@@ -240,6 +235,8 @@ export function Footer() {
 
       {/* Scroll to Top Button */}
       <motion.button
+        type="button"
+        aria-label="Scroll to top"
         onClick={scrollToTop}
         initial={{ opacity: 0, scale: 0 }}
         whileInView={{ opacity: 1, scale: 1 }}

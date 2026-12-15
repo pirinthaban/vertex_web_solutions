@@ -3,7 +3,6 @@ import { Check, Sparkles, Star, Zap, Crown } from 'lucide-react';
 import { useState } from 'react';
 
 export function Pricing() {
-  const [isAnnual, setIsAnnual] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const plans = [
@@ -11,8 +10,6 @@ export function Pricing() {
       icon: Zap,
       name: 'Starter',
       description: 'Perfect for small businesses and personal projects.',
-    //   monthlyPrice: 499,
-    //   annualPrice: 399,
       gradient: 'from-blue-500 to-cyan-500',
       popular: false,
       features: [
@@ -20,16 +17,14 @@ export function Pricing() {
         'Responsive Design',
         'Contact Form',
         'Basic SEO Setup',
-        '1 Month Support',
-        '2 Revisions',
+        'Post-launch support options',
+        'Revision scope agreed in advance',
       ],
     },
     {
       icon: Star,
       name: 'Professional',
       description: 'Ideal for growing businesses that need more features.',
-    //   monthlyPrice: 999,
-    //   annualPrice: 799,
       gradient: 'from-purple-500 to-pink-500',
       popular: true,
       features: [
@@ -37,8 +32,8 @@ export function Pricing() {
         'Custom UI/UX Design',
         'CMS Integration',
         'Advanced SEO',
-        '2 Months Support',
-        'Unlimited Revisions',
+        'Post-launch support options',
+        'Revision scope agreed in advance',
         'Performance Optimization',
         'Analytics Dashboard',
       ],
@@ -47,21 +42,18 @@ export function Pricing() {
       icon: Crown,
       name: 'Enterprise',
       description: 'Full-scale solutions for large organizations.',
-    //   monthlyPrice: 2499,
-    //   annualPrice: 1999,
       gradient: 'from-orange-500 to-red-500',
       popular: false,
       features: [
-        'Unlimited Pages',
+        'Custom page count',
         'Custom Web Application',
         'E-Commerce Integration',
-        'Priority Support 24/7',
-        '3 Months Support',
-        'Unlimited Revisions',
+        'Support plan scoped to the engagement',
+        'Revision scope agreed in advance',
         'Cloud Infrastructure',
-        'Dedicated Project Manager',
+        'Project coordination tailored to scope',
         'Custom API Development',
-        'Security Audit',
+        'Security-focused implementation',
       ],
     },
   ];
@@ -114,7 +106,7 @@ export function Pricing() {
             transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            Simple, Transparent Pricing
+            Choose a starting point for your project
           </motion.h2>
           <motion.p
             className="text-xl text-gray-600 max-w-2xl mx-auto mb-10"
@@ -123,46 +115,15 @@ export function Pricing() {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            Choose the plan that fits your needs. No hidden fees, no surprises.
+            Every project is different. Tell us what you need and we’ll discuss a scope and custom quote.
           </motion.p>
 
-          {/* Billing Toggle */}
-          {/* <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-4 bg-gray-100 rounded-full p-1.5"
-          >
-            <button
-              onClick={() => setIsAnnual(false)}
-              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
-                !isAnnual
-                  ? 'bg-white text-gray-900 shadow-md'
-                  : 'text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              Monthly-------------
-            </button>
-            <button
-              onClick={() => setIsAnnual(true)}
-              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
-                isAnnual
-                  ? 'bg-white text-gray-900 shadow-md'
-                  : 'text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              Annual -------------
-              <span className="ml-2 text-xs text-green-600 font-bold">Save 20%</span>
-            </button>
-          </motion.div> */}
         </motion.div>
 
         {/* Pricing Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
           {plans.map((plan, index) => {
             const Icon = plan.icon;
-            const price = isAnnual ? plan.annualPrice : plan.monthlyPrice;
 
             return (
               <motion.div
@@ -195,7 +156,7 @@ export function Pricing() {
                     className="absolute top-0 right-0"
                   >
                     <div className="bg-gradient-to-r from-blue-500 to-purple-500 text-white text-xs font-bold px-4 py-1.5 rounded-bl-xl rounded-tr-2xl">
-                      Most Popular
+                      Featured option
                     </div>
                   </motion.div>
                 )}
@@ -245,39 +206,13 @@ export function Pricing() {
                   {plan.description}
                 </p>
 
-                {/* Price */}
                 <div className="mb-8">
-                  <div className="flex items-end gap-1">
-                    <motion.span
-                      key={price}
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className={`text-5xl font-bold ${
-                        plan.popular ? 'text-white' : 'text-gray-900'
-                      }`}
-                    >
-                      {/* ${price} */}
-                    </motion.span>
-                    <span
-                      className={`text-sm mb-2 ${
-                        plan.popular ? 'text-blue-300' : 'text-gray-400'
-                      }`}
-                    >
-                      {/* / month */}
-                    </span>
-                  </div>
-                  {isAnnual && (
-                    <motion.p
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className={`text-xs mt-1 ${
-                        plan.popular ? 'text-green-300' : 'text-green-600'
-                      }`}
-                    >
-                      Billed annually (${price * 12}/year)
-                    </motion.p>
-                  )}
+                  <p className={`text-2xl font-bold ${plan.popular ? 'text-white' : 'text-gray-900'}`}>
+                    Custom quote
+                  </p>
+                  <p className={`mt-1 text-sm ${plan.popular ? 'text-blue-200' : 'text-gray-500'}`}>
+                    Based on your project scope
+                  </p>
                 </div>
 
                 {/* Features */}
@@ -317,17 +252,18 @@ export function Pricing() {
                 </ul>
 
                 {/* CTA Button */}
-                <motion.button
+                <motion.a
+                  href="#contact"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
-                  className={`w-full py-4 rounded-xl font-semibold transition-all duration-300 ${
+                  className={`flex w-full items-center justify-center py-4 rounded-xl font-semibold transition-all duration-300 ${
                     plan.popular
                       ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-lg hover:shadow-blue-500/25'
                       : 'bg-gray-900 text-white hover:bg-gray-800 shadow-lg'
                   }`}
                 >
-                  Get Started
-                </motion.button>
+                  Request a quote
+                </motion.a>
               </motion.div>
             );
           })}
@@ -341,7 +277,7 @@ export function Pricing() {
           viewport={{ once: true }}
           className="text-center text-gray-500 text-sm mt-12"
         >
-          All plans include free consultation. Need a custom solution?{' '}
+          Need a different approach? Let’s discuss a custom scope.{' '}
           <button
             onClick={() => {
               const el = document.getElementById('contact');

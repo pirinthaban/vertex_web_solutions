@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { ServiceExplorer } from '../components/ServiceExplorer';
 import { Hero } from '../components/Hero';
 import { Services } from '../components/Services';
 import { Portfolio } from '../components/Portfolio';
@@ -27,6 +28,7 @@ export function Home() {
   return (
     <main>
       <Hero />
+      <ServiceExplorer />
       <Services />
       <Portfolio />
       <Pricing />
